@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Person Search App",
-  description: "A simple search app to find people by name",
+  title: "Gamaliel Rei V. Quintos - Portfolio",
+  description: "Portfolio and AI Digital Twin - Interview Preparation with RAG Technology",
 };
 
 export default function RootLayout({

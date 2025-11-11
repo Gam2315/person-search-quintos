@@ -272,3 +272,55 @@ This project is open source and available under the [MIT License](LICENSE).
 Callum Bir - [@callumbir](https://twitter.com/callumbir)  
 Project Link: [https://github.com/gocallum/person-search](https://github.com/gocallum/person-search)  
 
+## Digital Twin (Sanity + Upstash)
+
+This project includes a minimal proof-of-concept digital twin implementation that:
+- Fetches canonical data from Sanity (GROQ) and
+- Stores live/telemetry state in Upstash Redis.
+
+Files added:
+- `app/api/digital-twin/route.ts` — GET/POST API that merges canonical (Sanity) and live (Upstash) state.
+- `app/components/digital-twin.tsx` — Small client component to view and update the twin.
+
+Required environment variables (create `.env.local`):
+
+```
+SANITY_PROJECT_ID=your_sanity_project_id
+SANITY_DATASET=production
+SANITY_API_TOKEN=your_sanity_server_token
+
+UPSTASH_REDIS_REST_URL=https://us1-xxxx.upstash.io
+UPSTASH_REDIS_REST_TOKEN=your_upstash_token
+```
+
+Usage:
+
+1. Install new dependencies:
+
+```powershell
+npm install
+```
+
+2. Start dev server:
+
+```powershell
+npm run dev
+```
+
+3. Open a page and include the component (example):
+
+```tsx
+import DigitalTwin from '@/app/components/digital-twin'
+
+export default function Page() {
+  return <DigitalTwin />
+}
+```
+
+4. In the input provide a Sanity document id (e.g., a `person` document id). Use the buttons to ping or toggle a simple `status` field stored in Upstash.
+
+Notes:
+- The server route uses a simple JSON merge strategy for live updates — adapt to your schema and validations for production.
+- For production, secure your Sanity token and lock down access; consider Redis JSON or more structured storage for complex telemetry.
+
+

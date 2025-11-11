@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge'
 import { Phone, Mail } from 'lucide-react'
 import { User } from '@/app/actions/schemas'
 import DeleteButton from './delete-button'
-// import { UserEditDialog } from './user-edit-dialog'
+import { UserEditDialog } from './user-edit-dialog'
 
 interface UserCardProps {
   user: User
@@ -27,7 +27,7 @@ export default function UserCard({ user }: UserCardProps) {
         </Avatar>
         <div className="flex flex-col">
           <CardTitle className="text-2xl">{user.name}</CardTitle>
-          <Badge variant="secondary" className="w-fit mt-1">ID: {user.id}</Badge>
+          <Badge className="w-fit mt-1">ID: {user.id}</Badge>
         </div>
       </CardHeader>
       <CardContent className="grid gap-4">
@@ -44,7 +44,7 @@ export default function UserCard({ user }: UserCardProps) {
       </CardContent>
       <CardFooter className="flex justify-between items-center">
         <DeleteButton userId={user.id} />
-        {/* <UserEditDialog user={user} /> */}
+        { <UserEditDialog user={user} /> }
       </CardFooter>
     </Card>
   );
